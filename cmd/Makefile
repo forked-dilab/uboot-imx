@@ -7,6 +7,8 @@ ifndef CONFIG_SPL_BUILD
 # core command
 obj-y += boot.o
 obj-$(CONFIG_CMD_BOOTM) += bootm.o
+obj-$(CONFIG_CMD_TOPMON_VERIFY) += topmon_verify.o
+obj-$(CONFIG_CMD_TOPMON_FIT_BOOT) += topmon_fit_boot.o
 obj-y += help.o
 obj-y += version.o
 

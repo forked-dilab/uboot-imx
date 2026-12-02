@@ -273,6 +273,24 @@ config CMD_BOOTM
 	help
 	  Boot an application image from the memory.
 
+# TOPMON secure boot commands
+
+config CMD_TOPMON_VERIFY
+	bool "topmon_verify"
+	depends on ARM64 && FIT_SIGNATURE
+	default n
+	help
+	  Verify a signed TOPMON FIT image and prepare the kernel
+	  and device tree for boot.
+
+config CMD_TOPMON_FIT_BOOT
+	bool "topmon_fit_boot"
+	depends on CMD_TOPMON_VERIFY
+	default n
+	help
+	  Boot the kernel previously prepared by topmon_verify
+	  after successful TOPMON-TEE integrity verification.
+
 config BOOTM_EFI
 	bool "Support booting UEFI FIT images"
 	depends on CMD_BOOTEFI && CMD_BOOTM && FIT
